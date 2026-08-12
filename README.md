@@ -21,14 +21,6 @@ Observação -> volta ao Planner (até 'final_answer' ou limite de passos)
 Resultado + registo de auditoria completo (.agent_audit.jsonl)
 ```
 
-Demonstração: [adicionar link após o deploy]
-
-Captura de ecrã: [adicionar screenshot ou GIF do agente a resolver uma tarefa]
-
-## Motivação
-
-A maioria dos agentes de portfólio júnior consiste num ciclo `while True: llm.generate()` sem qualquer salvaguarda. Este projeto parte do princípio de que um agente autónomo com acesso a ficheiros e terminal constitui, por definição, uma superfície de risco, e trata esse aspeto como o problema central a resolver, não como um detalhe secundário:
-
 - **Sandbox real** (`agent/sandbox.py`) — todos os caminhos são resolvidos e validados contra a pasta raiz antes de qualquer leitura ou escrita. Bloqueia travessias de diretório (`../../etc/passwd`) e caminhos absolutos fora da sandbox. Comportamento coberto por testes explícitos (`tests/test_sandbox.py`, `test_agent_blocks_sandbox_escape_attempt`).
 - **Allowlist de comandos** (`agent/tools/shell.py`) — o agente só pode executar um conjunto explícito de comandos de baixo risco (`ls`, `cat`, `python3`, `pytest`, entre outros). Excluídos comandos como `rm`, `curl`, `chmod` ou `sudo`.
 - **Timeouts em todas as operações** — execução de Python, comandos de terminal e pedidos web têm limite de tempo definido, para que o agente nunca fique bloqueado nem consuma recursos indefinidamente.
