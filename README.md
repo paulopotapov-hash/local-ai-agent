@@ -1,6 +1,6 @@
 # Local AI Agent
 
-![Tests](https://github.com/SEU_USER/local-ai-agent/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/paulopotapov-hash/local-ai-agent/actions/workflows/tests.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
 Agente autónomo que recebe uma tarefa em linguagem natural, planeia os passos e executa-os usando ferramentas (sistema de ficheiros, terminal, Python, web) dentro de uma sandbox isolada, com registo completo de auditoria.
