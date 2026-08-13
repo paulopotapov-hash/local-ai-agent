@@ -22,6 +22,11 @@ class Tool:
     description: str
     input_schema: dict
     func: Callable[..., str]
+    untrusted_output: bool = False
+    """True quando o resultado desta ferramenta vem de uma fonte externa que o
+    agente não controla (ex: uma página web). Ferramentas marcadas assim têm o
+    resultado isolado com delimitadores explícitos antes de voltar ao loop —
+    ver `agent/guardrails.py` para o porquê."""
 
 
 def build_tool_registry(sandbox: Sandbox) -> dict[str, Tool]:
@@ -65,6 +70,7 @@ def build_tool_registry(sandbox: Sandbox) -> dict[str, Tool]:
             description="Faz GET a um URL http/https e devolve o conteúdo (texto).",
             input_schema={"url": "string"},
             func=lambda url: fetch_url(url),
+            untrusted_output=True,
         ),
     ]
     return {t.name: t for t in tools}
